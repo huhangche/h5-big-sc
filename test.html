@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" id="html" class="hairlines" style="font-size: 14.83px;"><head>
+	<script type="text/javascript">
+	var contextPath = '/cashier';
+</script>
+
+<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=11">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!--暂时无用 -->
+<!--	<script src="https://static.51xuanzhu.com/cashier/resources/js/flexible.js"></script>-->
+<!--	<link rel="stylesheet" type="text/css" href="https://static.51xuanzhu.com/cashier/resources/css/pricecard/swiper-bundle.min.css">-->
+
+	<!-- 替换下面两个 -->
+<!--	<link rel="stylesheet" type="text/css" href="https://static.51xuanzhu.com/cashier/resources/css/pricecard/global.css">-->
+<!--	<link rel="stylesheet" type="text/css" href="https://static.51xuanzhu.com/cashier/resources/css/pricecard/index-cross20220713.css">-->
+	<link rel="stylesheet" type="text/css" href="./css/global.css">
+	<link rel="stylesheet" type="text/css" href="./css/index-cross.css">
+
+	<title>房价牌横屏</title>
+	<style>.abcd{font-size: 1.6rem;}</style>
+</head>
+
+<body id="body" style="font-size: 24px;">
+<!--1-自定义纯色 2-自定义图片 3-系统背景-->
+<div class="wrap">
+		<img src="./img/defaultBg.png" alt="" class="full-bg" style="filter: blur(0px);">
+<div class="head">
+		<div class="l">
+			<div class="text">
+				<div class="title" id="customShopName" style="color: rgb(255, 255, 255); font-size: 2.539683rem;">鹿枫酒店.武汉武昌火车站广场店</div>
+				</div>
+		</div>
+		<div class="r">
+			<!--时间-->
+			<div class="time" id="time">15:31</div>
+				<div class="date">
+					<span id="week">星期六</span>
+					<span id="date">5月23日</span>
+				</div>
+				<!--天气-->
+			<div class="tianqi-icon">
+					<img alt="" id="weatherImg" src="./img/yun.png">
+				</div>
+				<div class="date">
+					<span id="temperature">29.8℃</span>
+					<span id="weather">小雨</span>
+				</div>
+			</div>
+	</div>
+	<div class="center">
+		<div class="l">
+			<div class="box-table">
+				<div id="roomTypeId" class="head_" style="background-color: #000000b3; color: #ffffff"></div>
+					<script>
+						const dataList = ["房型", "今日标准价", "普通会员", "高级会员", "银卡会员", "金卡会员", "钻石会员"];
+						const container = document.getElementById("roomTypeId");
+						let htmlContent = "";
+						for (var i = 0; i < dataList.length; i ++) {
+							var item = dataList[i];
+							if (i == 0) {
+								htmlContent += `<div class="item maxwidth abcdFontHead" style="width: 14.2rem !important;">${item}</div>`;
+							} else {
+								htmlContent += `<div class="item maxwidth">${item}</div>`;
+							}
+						}
+						container.innerHTML = htmlContent;
+					</script>
+				<div class="body">
+					<div class="swiper mySwiper">
+						<div class="swiper-wrapper">
+							<div id="roomTypePriceId" class="swiper-slide"></div>
+								<script>
+									const roomTypePriceList = [
+										//["房型", "今日标准价"];
+										["浪漫优享房", "98"],
+										["豪华大床房", "198"],
+										["豪华双床房", "298"],
+										["景观大床房", "398"],
+										["商务大床房", "498"],
+										["雅致大床房", "598"],
+									];
+									//"普通会员", "高级会员", "银卡会员", "金卡会员", "钻石会员"
+									const discountList = [0.95, 0.9, 0.85, 0.8, 0.75];
+									const container_price = document.getElementById("roomTypePriceId");
+									let htmlContent_price = "";
+									htmlContent_price += `<ul>`;
+									roomTypePriceList.forEach(function(array) {
+										htmlContent_price += `<li class="items" style="background-color: #00000066; color: #ffffff">`;
+										for (var i = 0; i < array.length; i ++) {
+											var item = array[i];
+											if (i == 0) {
+												htmlContent_price += `<div class="item maxwidth abcdFont" style="width: 14.2rem !important; font-size: 2.5rem !important;">${item}</div>`;
+											} else {
+												htmlContent_price += `<div class="item maxwidth roomPriceFontSize">${item}</div>`
+											}
+										}
+										var originalPrice = parseInt(array[1]); //获取原价
+										for (var j = 0; j < discountList.length; j ++) {
+											var discount = discountList[j];
+											var discountPrice = originalPrice * discount;
+											htmlContent_price += `<div class="item maxwidth roomPriceFontSize">${Math.ceil(discountPrice)}</div>`
+										}
+										htmlContent_price += `</li>`;
+									});
+									htmlContent_price += `</ul>`;
+									container_price.innerHTML = htmlContent_price;
+								</script>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+<div class="bottom">
+</div>
+</div>
+
+<script>
+	var cityCode = '420100'
+	var ctx = '/cashier'
+	var resourceUrl = 'https://static.51xuanzhu.com/cashier'
+	var shopCode = '110240365'
+	var auditTimeH = parseInt("5");//夜审时间小时
+	var auditTimeM = parseInt("40");//夜审时间分钟
+
+	var testFlag = "0";
+
+	function sendLog(step){
+		try{
+			if(testFlag != 1){
+				return;
+			}
+			$.ajax({
+				type: "post",
+				url: "/cashier/do/common/postLog?method=priceCard&shopId="+14520+"&step="+step,
+				data: JSON.stringify({param:step}),
+				async:false,
+				dataType: "json",
+				contentType: "application/json; charset=utf-8",
+				success: function (ret, ifo) {},
+				error: function () {
+				}
+			});
+		}catch (e) {}
+	}
+</script>
+<script src="https://static.51xuanzhu.com/cashier/resources/js/jquery-1.4.2.min.js"></script>
+<script src="https://static.51xuanzhu.com/cashier/resources/js/vue.min.js"></script>
+<script src="https://static.51xuanzhu.com/cashier/resources/js/price20250725.js"></script>
+<script src="https://static.51xuanzhu.com/cashier/resources/js/pricecard/swiper-bundle.min.js"></script>
+	<script>
+    var flag = true
+	var roomTypeDisplaySeconds = "5";//房型滚动切换时间
+	var displaySeconds = "";//轮播图滚动切换时间
+	var paged = "1"
+
+	sendLog("load1-1")
+	$(function () {
+		sendLog("load1-2")
+		if($(".head_ .item").length == 2){
+			//解決只有两列时中间间隙过大的问题
+			/*$(".head_ ").css("justify-content","flex-start")
+			$(".body .items").css("justify-content","flex-start")*/
+			$(".body .items").append("<div class=\"item maxwidth roomPriceFontSize\"></div>")
+			$(".head_").append("<div class=\"item maxwidth\"></div>")
+		}
+		sendLog("load1-3")
+
+		if($(".head_ .item").length == 3){
+            //解決只有两列时中间间隙过大的问题
+            $(".head_ ").css("justify-content","space-around")
+            $(".body .items").css("justify-content","space-around")
+            $(".abcdFontHead").css("cssText","width:20rem!important;");
+            $(".abcdFont").css("cssText","width:20rem!important;font-size:2.5rem!important");
+        }
+
+		sendLog("load1-4")
+		if($(".fullHouse").html()&&$(".fullHouse").html().length>0){
+		     $(".abcdFontHead").css("cssText","width:15.5rem!important;");
+             $(".abcdFont").css("cssText","width:15.5rem!important;");
+
+        }
+		sendLog("load1-5")
+
+
+		sendLog("load1-6");
+		var nodes = $(".abcdFont")
+		sendLog("load1-7 nodes.length:" + nodes.length);
+		var maxLength = 0;
+		for (var i = 0;i<nodes.length;i++){
+			if(nodes[i].innerText.length > maxLength){
+
+				maxLength = nodes[i].innerText.length
+			}
+		}
+
+		sendLog("load1-8 maxLength:"+maxLength)
+		if(maxLength<=5){
+			$(".abcdFontHead").css("cssText","width:14.2rem!important;");
+			$(".abcdFont").css("cssText","width:14.2rem!important;font-size:2.5rem!important");
+			if($(".fullHouse").html()&&$(".fullHouse").html().length>0){
+                $(".abcdFontHead").css("cssText","width:17.2rem!important;");
+                $(".abcdFont").css("cssText","width:17.2rem!important;font-size:2.5rem");
+           }
+		}else if(maxLength<=7){
+			$(".abcdFontHead").css("cssText","width:19rem!important;");
+			$(".abcdFont").css("cssText","width:19rem!important;font-size:2.5rem");
+			if($(".fullHouse").html()&&$(".fullHouse").html().length>0){
+			     $(".abcdFontHead").css("cssText","width:22rem!important;");
+                 $(".abcdFont").css("cssText","width:22rem!important;font-size:2.5rem");
+            }
+		}else if(maxLength<=9){
+			$(".abcdFontHead").css("cssText","width:24rem!important;");
+			$(".abcdFont").css("cssText","width:24rem!important;font-size:2.5rem");
+			if($(".fullHouse").html()&&$(".fullHouse").html().length>0){
+                    $(".abcdFontHead").css("cssText","width:27rem!important;");
+                    $(".abcdFont").css("cssText","width:27rem!important;font-size:2.5rem");
+            }
+		}else if(maxLength<=11){
+			$(".abcdFontHead").css("cssText","width:29rem!important;");
+			$(".abcdFont").css("cssText","width:29rem!important;font-size:2.5rem");
+			if($(".fullHouse").html()&&$(".fullHouse").html().length>0){
+                    $(".abcdFontHead").css("cssText","width:32rem!important;");
+                    $(".abcdFont").css("cssText","width:32rem!important;font-size:2.5rem");
+            }
+		}else if(maxLength<=13){
+			$(".abcdFontHead").css("cssText","width:34rem!important;");
+			$(".abcdFont").css("cssText","width:34rem!important;font-size:2.5rem");
+			if($(".fullHouse").html()&&$(".fullHouse").html().length>0){
+                    $(".abcdFontHead").css("cssText","width:37rem!important;");
+                    $(".abcdFont").css("cssText","width:37rem!important;font-size:2.5rem");
+            }
+		}else if(maxLength<=15){
+			sendLog("zoule222222222")
+			$(".abcdFontHead").css("cssText","width:39rem!important;");
+			$(".abcdFont").css("cssText","width:39rem!important;font-size:2.5rem");
+			if($(".fullHouse").html()&&$(".fullHouse").html().length>0){
+			    $(".abcdFontHead").css("cssText","width:42rem!important;");
+                $(".abcdFont").css("cssText","width:42rem!important;font-size:2.5rem");
+            }
+		}else{
+			sendLog("zoule11111111111")
+			$(".abcdFontHead").css("cssText","width:40rem!important;");
+			$(".abcdFont").css("cssText","width:40rem!important;font-size:2rem");
+			if($(".fullHouse").html()&&$(".fullHouse").html().length>0){
+			    $(".abcdFontHead").css("cssText","width:43rem!important;");
+            	$(".abcdFont").css("cssText","width:43rem!important;font-size:2rem");
+            }
+		}
+
+		try {
+			sendLog("load1-9 document.body.clientWidth: "+document.body.clientWidth)
+			if (paged == 1){
+
+			}else {
+
+			}
+			sendLog("load1-10")
+
+			sendLog("load1-11")
+
+			sendLog("load1-12")
+		}catch (e) {
+			retrySwiper()
+		}
+	})
+
+	sendLog("load2-1")
+	$(function() {
+		sendLog("load2-2")
+		var screenWidth = window.screen.width;
+		var baseFont;
+		baseFont = screenWidth / 80
+		var customFontSize =  48
+		var welcomeSubtitlesFontSize = 	30
+		var announcementSubtitlesFontSize = 40
+		$("#customShopName").css("font-size",customFontSize / baseFont + "rem")//字体名称动态大小
+		$("#biaoyu").css("font-size",welcomeSubtitlesFontSize+ "px")//欢迎语字体动态大小
+		$("#noticeList_").css("font-size",announcementSubtitlesFontSize / baseFont + "rem")//公告字体动态大小
+		var blur;
+
+			blur = getBlur(100)
+
+		sendLog("load2-3 blur: "+blur)
+		$(".full-bg").css("filter","blur("+blur+"px)")
+		sendLog("load2-4 roomTypeFontSize: "+-1)
+		sendLog("load2-5 roomPriceFontSize: "+-1)
+		if(-1 != -1){
+			$(".head_ .item").css("font-size",-1 +"px")
+            $(".head_ .item").css("white-space","nowrap")
+			$(".head_ .item").removeClass('active')
+		}
+		if(-1 != -1){
+			$(".body .abcdFont").css("font-size",-1 +"px")
+			if(-1<=20){
+			  $(".body .fullHouse").css("font-size",-1 +"px")
+			}
+
+			$(".body .abcdFont").css("white-space","nowrap")
+			$(".body .abcdFont").removeClass('active')
+		}
+		sendLog("load2-6 roomPriceFontSize: "+-1)
+		if(-1 != -1){
+			$(".body .roomPriceFontSize").css("font-size",-1 +"px")
+		}
+		sendLog("load2-7")
+
+	});
+
+
+	function getBlur(value) {
+		sendLog("getBlue531: "+value)
+		var blurValue;
+		if (value == 100) {
+			blurValue = 0
+		} else if (value == 0) {
+			blurValue = 10
+		} else if (value > 10 && value < 100) {
+			blurValue = 10 - ((value % 100) / 10)
+		} else if (value > 0 && value <= 10) {
+			blurValue = 9
+		}
+		return blurValue
+	}
+
+	function retrySwiper(){
+
+			sendLog("Swiper 启动失败，准备切换版本...");
+			var currentUrl = window.location.href;
+			var targetParam = "oldSwiper=1";
+			var finalUrl = "";
+
+			// 1. 检查是否已经带有该参数，避免死循环重定向
+			if (currentUrl.indexOf(targetParam) === -1) {
+				// 2. 判断用 ? 还是 & 连接
+				if (currentUrl.indexOf('?') > -1) {
+					finalUrl = currentUrl + "&" + targetParam;
+				} else {
+					finalUrl = currentUrl + "?" + targetParam;
+				}
+				// 3. 电视机环境建议加上时间戳强制刷掉缓存
+				finalUrl += "&t=" + new Date().getTime();
+				window.location.replace(finalUrl);
+			} else {
+				sendLog("已经是老版本参数，但依然报错。可能是资源加载问题。");
+			}
+
+	}
+
+	sendLog("load3-1")
+	$(document).ready(function() {
+		sendLog("load3-2")
+		var box0 = $("#noticeList");
+				v0 = 0.5; //这里添加滚动的对象和其速率
+		var box1 = $(".title-small"),
+				v1 = 0.5;
+		Rin(box0, v0);
+		Rin(box1, v1);
+		sendLog("load3-3")
+		function Rin($Box, v) { //$Box移动的对象，v对象移动的速率
+			var $Box_ul = $Box.find("ul"),
+					$Box_li = $Box_ul.find("li"),
+					$Box_li_span = $Box_li.find("span"),
+					left = 0,
+					s = 0,
+					timer; //定时器
+			$Box_li.each(function(index) {
+				$($Box_li_span[index]).width($(this).width()); //hover
+				s += $(this).outerWidth(true); //即要滚动的长度
+			})
+
+			window.requestAnimationFrame = window.requestAnimationFrame ||
+					function(Tmove) {
+						return setTimeout(Tmove, 1000 / 60)
+					};
+			window.cancelAnimationFrame = window.cancelAnimationFrame || clearTimeout;
+
+			if (s >= $Box.width()) { //如果滚动长度超出Box长度即开始滚动，没有的话就不执行滚动
+				$Box_li.clone(true).appendTo($Box_ul);
+				Tmove();
+				function Tmove() {
+					//运动是移动left  从0到-s;（个人习惯往左滚）
+					left -= v;
+					if (left <= -s) {
+						left = 0;
+						$Box_ul.css("left", left)
+					} else {
+						$Box_ul.css("left", left)
+					}
+					timer = requestAnimationFrame(Tmove);
+				}
+				$Box_ul.hover(function() {
+							cancelAnimationFrame(timer)
+						},
+						function() {
+							Tmove()
+						})
+			}
+
+		}
+		sendLog("load3-4")
+	})
+</script>
+
+<!--<script src="https://static.51xuanzhu.com/cashier/resources/js/mqttws31.js"></script>-->
+<script>
+	var shopId = "14520";
+	var emqServer = "cmsg.78plat.com";
+	var emqPort = "80";
+	var emqUsername = "emq_hotel";
+	var emqPassword = "hotel@2019";
+	var clientId = "cashier_110240365_"+new Date().getTime();
+	var topic = "noticeMsg/14520";
+	var cleanSessionFlag = true;
+
+	var mqttClient;
+	var _checkMqttTimer;
+	var _checkErrCount = 0;
+
+  	 $(function() {
+
+		initMqtt();
+		startCheckMqttTimer();
+	});
+
+	//ÂÂmqtt client
+	function initMqtt() {
+ 		try {
+ 			mqttClient = new Paho.MQTT.Client(emqServer, parseInt(emqPort), clientId);
+
+			mqttClient.onConnectionLost = onConnectionLost;
+			mqttClient.onMessageArrived = onMessageArrived;
+			mqttClient.connect({
+				userName: emqUsername,
+				password: emqPassword,
+				keepAliveInterval: 30,
+				cleanSession: cleanSessionFlag,
+				onSuccess: function() {
+					console.log("onConnect success, get connection first.");
+					mqttClient.subscribe(topic, {qos:1});
+				}
+			});
+ 		} catch(e) {
+ 			console.log("websocket error:" + e.message);
+ 		}
+	}
+
+
+
+	function startCheckMqttTimer() {
+		if(_checkMqttTimer) {
+			clearInterval(_checkMqttTimer);
+		}
+
+		_checkMqttTimer = setInterval(function() {
+			if(mqttClient && mqttClient.isConnected()) {
+				return;
+			}
+			_checkErrCount ++;
+
+			console.log("mqttClient is not connected and try connect again.");
+            $.ajax({
+                type: "post",
+                url: "/cashier/do/common/postLog?method=priceCardMq&shopId="+shopId,
+                data: JSON.stringify({}),
+                async:false,
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                success: function (ret, ifo) {
+                }, error: function () {
+                }
+            });
+			initMqtt();
+		}, 30000);
+	}
+
+
+
+
+	function onConnectionLost(responseObject) {
+		console.log("onConnectionLost:" + responseObject.errorMessage);
+	}
+
+
+	function onMessageArrived(message) {
+		try {
+			var json = message.payloadString;
+// 			console.log("json ... : " + json);
+			if(json == null) {
+				return;
+			}
+			if(! json.startsWith("{") && !json.endsWith("}")) {
+				console.log("onMessageArrived::message is not json data: " + json);
+				return;
+			}
+
+			var msg = $.parseJSON(json);
+			if(msg.toId != shopId) {
+				return;
+			}
+
+			if(! msg.id) {
+				msg.id = new Date().getTime();
+			}
+
+			var msgCreateTime = msg.createTime;
+			if(msgCreateTime){
+				var nowTime = new Date().getTime();
+				var du = nowTime - msgCreateTime;
+				console.log("du=="+du);
+				if(du > 1*24*60*60*1000){
+					console.log("long time msg del:"+msg)
+					return;
+				}
+			}
+
+			initNotice(msg);
+ 		} catch(e) {
+ 			console.log("onMessageArrived:" + json);
+ 			console.log("onMessageArrived msg:" + e.message)
+ 		}
+	}
+
+
+
+	function initNotice(msg) {
+
+		if(msg.type == 104) {
+			window.location.reload();
+        } else{
+
+		}
+	}
+</script>
+
+
+</body></html>

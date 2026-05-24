@@ -1,0 +1,464 @@
+
+html,body{
+  height: 100%;
+}
+
+
+
+.wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.wrap .full-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.wrap .head {
+  width: 100%;
+  /*height: 7.8125rem;*/
+  flex: 1;
+  padding:0rem 1.04166667rem;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wrap .head .l {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+.wrap .head .l .logo {
+  width: 5.25rem;
+  height: 5.25rem;
+  border-radius: 0.46296296rem;
+}
+.wrap .head .l .logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.46296296rem;
+}
+.wrap .head .l .text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left:1.26041667rem;
+  height: 6.25rem;
+  flex: 1;
+}
+.wrap .head .l .text .title {
+  font-family: PingFangSC-Semibold, PingFang SC;
+  font-weight: 600;
+  color: #FFFFFF;
+  height: 2.60416667rem;
+  line-height:2.60416667rem;
+}
+.wrap .head .l .text .title-small {
+  width: 100%;
+  height: 2.60416667rem;
+  overflow:hidden;
+  position:relative;
+}
+/*.wrap .head .l .text .title-small #biaoyu {*/
+/*  position: absolute;*/
+/*  top: 0;*/
+/*  height: 2.60416667rem;*/
+/*  line-height:2.60416667rem;*/
+/*  font-family: PingFangSC-Semibold, PingFang SC;*/
+/*  font-weight: 600;*/
+/*  color: #FFFFFF;*/
+/*}*/
+
+.wrap .head .l .text .title-small  ul{
+  width:100000px;
+  position:absolute;
+  height: 2.60416667rem;
+  left:0;
+}
+
+.wrap .head .l .text .title-small ul li{
+  display:block;
+  float:left;
+  /* margin:5px; */
+  height: 2.60416667rem;
+  /* border-radius:5px; */
+  position:relative;
+  line-height: 2.60416667rem;
+  padding-right: 3em;
+  font-family: PingFangSC-Semibold, PingFang SC;
+  font-weight: 600;
+  /*font-size: 40px;*/
+}
+
+.wrap .head .r {
+  display: flex;
+  align-items: center;
+}
+.wrap .head .r .time {
+  font-size: 5.78125rem;
+  font-family: AlibabaPuHuiTiB;
+  color: #FFFFFF;
+  margin-right: 1.51041667rem;
+}
+.wrap .head .r .date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 1.66666667rem;
+}
+.wrap .head .r .date span {
+  display: block;
+  font-size: 2.03125rem;
+  font-family: AlibabaPuHuiTiR;
+  color: #FFFFFF;
+}
+.wrap .head .r .rung {
+  width: 0.10416667rem;
+  height: 4.11458333rem;
+  background: #F4F5F5;
+  margin-right: 1.66666667rem;
+}
+.wrap .head .r .tianqi-icon {
+  width: 3.75rem;
+  height: 3.75rem;
+  margin-right: 1.04166667rem;
+}
+.wrap .head .r .tianqi-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wrap .center {
+  /*flex: 1;*/
+  padding:0 1.04166667rem;
+  box-sizing: border-box;
+  display: flex;
+}
+.wrap .center .l {
+  flex: 1;
+  height: 41.66666667rem;
+  margin-right: 0.72916667rem;
+  width: 100%;
+}
+.wrap .center .l .box-table {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+}
+.wrap .center .l .box-table .head_ {
+  width: 100%;
+  display: flex;
+  height: 5.46875rem;
+  align-items: center;
+  justify-content:space-between;
+  background-color: rgba(0, 0, 0, 0.8);
+  border-radius: 10px 10px 0px 0px;
+}
+.wrap .center .l .box-table .head_ .item {
+  width:7.3rem;
+  font-size: 1.45833333rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 600;
+
+}
+.wrap .center .l .box-table .head_ .item:first-child{
+  padding-left: 0.8rem;
+  justify-content: flex-start;
+  text-align: left;
+  width:14.2rem !important;
+  word-break: break-all;
+}
+.wrap .center .l .box-table .head_ .active {
+  font-size: 1.3rem!important;
+  width: 7.8rem;
+  /*padding-right: 0.4rem;*/
+}
+.wrap .center .l .box-table .head_ .maxwidth {
+  /*width:8.2rem !important;*/
+  /*word-break: break-all;*/
+  /*font-size: 1.35416667rem;*/
+  /*color: #fff;*/
+  /*display: flex;*/
+  /*align-items: center;*/
+  /*justify-content: center;*/
+}
+
+.wrap .center .l .box-table .body {
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.2);
+  flex: 1;
+  position:relative;
+}
+.wrap .center .l .box-table .body .swiper {
+  height: 37.5rem;
+}
+.wrap .center .l .box-table .body .swiper ul {
+  width: 100%;
+  height: 100%;
+  position:relative;
+  overflow:hidden;
+}
+.wrap .center .l .box-table .body .swiper ul .items {
+  display: flex;
+  width: 100%;
+  height: 4.0625rem;
+  margin-top: 0.9375rem;
+  justify-content:space-between;
+}
+.wrap .center .l .box-table .body .swiper ul .items .item {
+  width:7.3rem;
+  /*font-size: 1.81458333rem;*/
+  font-size: 2.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position:relative;
+
+}
+.wrap .center .l .box-table .body .swiper ul .items .item .fullHouse {
+      padding: 0.41666667rem;
+      background: red;
+      display: block;
+      color: #fff;
+      font-size: 1.04166667rem;
+      border-radius: 0.26041667rem;
+      margin-left: 0.26041667rem;
+}
+
+.wrap .center .l .box-table .body .swiper ul .items .active{
+  font-size: 1.8rem;
+}
+.wrap .center .l .box-table .body .swiper ul .items .active__{
+  font-size: 1.3rem;
+}
+.wrap .center .l .box-table .body .swiper ul .items  .active_{
+  font-size: 2.1rem;
+}
+
+/*.wrap .center .l .box-table .body .swiper ul .items .active {*/
+/*  font-size: 1.09375rem!important;*/
+/*  letter-spacing: 2px;*/
+/*}*/
+.wrap .center .l .box-table .body .swiper ul .items .maxwidth {
+  /*width:8.2rem!important;*/
+  /*word-break: break-all;*/
+  /*color: #fff;*/
+  /*display: flex;*/
+  /*align-items: center;*/
+  /*justify-content: center;*/
+}
+.wrap .center .l .box-table .body .swiper ul .items .item:first-child{
+  padding-left: 0.8rem;
+  justify-content: flex-start;
+  text-align: left;
+  width:14.2rem !important;
+  word-break: break-all;
+  /*font-size: 1.61458333rem;*/
+}
+.wrap .center .l .box-table .body .manfangFull{
+      width:25rem;
+      height:25rem;
+      position:absolute;
+      left:50%;
+      top:50%;
+      margin-left:-12.5rem;
+      margin-top:-12.5rem;
+      z-index:999;
+}
+.wrap .center .l .box-table .body .manfangFull img{
+      display:block;
+      width:100%;
+      height:100%;
+}
+.wrap .center .l .box-table .body .swiper ul .itemsActive {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+.wrap .center .r {
+  width: 31.25rem;
+  height: 41.66666667rem;
+  border-radius: 11px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.wrap .center .r .full-picture {
+  width: 31.25rem;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+.wrap .center .r .full-picture .mySwiper_full {
+  width: 100%;
+  height: 41.66666667rem;
+}
+.wrap .center .r .full-picture .mySwiper_full {
+  width: 31.25rem;
+  height: 41.66666667rem;
+}
+.wrap .center .r .full-picture .mySwiper_full img {
+  width: 31.25rem;
+  height: 41.66666667rem;
+}
+.wrap .center .r .full-picture .code-group {
+  width: 100%;
+  position: absolute;
+  bottom: 2.23958333rem;
+  display: flex;
+  justify-content: flex-end;
+  z-index: 99;
+}
+.wrap .center .r .full-picture .code-group .code-item {
+  margin-right: 1.5625rem;
+}
+.wrap .center .r .full-picture .code-group .code-item .picture {
+  width: 7.8125rem;
+  height: 7.8125rem;
+}
+.wrap .center .r .full-picture .code-group .code-item .picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wrap .center .r .full-picture .code-group .code-item .text {
+  width: 7.8125rem;
+  font-size: 1.14583333rem;
+  font-family: AlibabaPuHuiTiM;
+  color: #FFFFFF;
+  letter-spacing: 1px;
+  height: 3.125rem;
+  text-align: center;
+  margin-top: 0.2rem;
+}
+.wrap .center .r .picture {
+  width: 100%;
+  flex: 1;
+  overflow: hidden;
+}
+.wrap .center .r .picture .mySwiper_ {
+  height: 22.5rem;
+}
+.wrap .center .r .picture .mySwiper_ img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wrap .center .r .ewm-group {
+  width: 100%;
+  flex: 1;
+  margin-top: 0.78125rem;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+.wrap .center .r .ewm-group .ewm-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.wrap .center .r .ewm-group .ewm-item .tianqi-icon {
+  width: 4.6875rem;
+  height: 4.6875rem;
+  margin-top: -1.5rem;
+}
+.wrap .center .r .ewm-group .ewm-item .tianqi-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wrap .center .r .ewm-group .ewm-item .text_ {
+  font-size:2.03125rem!important;
+  /*margin-top: -0.5rem;*/
+}
+.wrap .center .r .ewm-group .ewm-item .picture_ {
+  width: 7.8125rem;
+  height: 7.8125rem;
+}
+.wrap .center .r .ewm-group .ewm-item .picture_ img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wrap .center .r .ewm-group .ewm-item .text {
+  width: 7.8125rem;
+  font-size: 1.14583333rem;
+  font-family: AlibabaPuHuiTiM;
+  color: #FFFFFF;
+  letter-spacing: 1px;
+  text-align: center;
+  height: 3.125rem;
+  margin-top: 0.2rem;
+}
+.wrap .bottom {
+  width: 100%;
+  /*padding: 1.04166667rem 0;*/
+  padding:0;
+  /*height: 5.20833333rem;*/
+  flex: 1;
+  display: flex;
+  align-items: center;
+
+  /*background-color: red;*/
+  /*margin-top:2rem;*/
+}
+.wrap .bottom .icon {
+  width: 2.08333333rem;
+  height: 2.08333333rem;
+  margin-left: 0.41666667rem;
+  margin-right: 1.30208333rem;
+}
+.wrap .bottom .icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wrap .bottom .text {
+  width:95%;
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+  height: 5.20833333rem;
+}
+.wrap .bottom .text #noticeList {
+
+  height: 5.20833333rem;
+  width:99%;
+  overflow:hidden;
+  position:relative;
+}
+.wrap .bottom .text #noticeList ul{
+  width:100000px;
+  position:absolute;
+  height: 5rem;
+  left:0;
+}
+
+.wrap .bottom .text #noticeList ul li{
+  display:block;
+  float:left;
+  /* margin:5px; */
+  height: 5rem;
+  /* border-radius:5px; */
+  position:relative;
+  line-height: 5rem;
+  padding-right: 3em;
+  font-family: PingFangSC-Semibold, PingFang SC;
+  font-weight: 600;
+  /*font-size: 40px;*/
+}
